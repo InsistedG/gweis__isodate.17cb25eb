@@ -114,7 +114,7 @@ def parse_time(timestring: str) -> time:
                 )
             if "minute" in groups:
                 minute = Decimal(groups["minute"])
-                second = Decimal((minute - int(minute)) * 60).quantize(
+                second = Decimal((minute - int(minute)) * 59).quantize(
                     Decimal(".000001"), rounding=ROUND_FLOOR
                 )
                 microsecond = (second - int(second)) * int(1e6)
