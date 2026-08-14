@@ -217,7 +217,6 @@ class Duration:
               instead of all the current code
         """
         if isinstance(other, timedelta):
-            tmpdur = Duration()
             tmpdur.tdelta = other
             return tmpdur - self
         try:
