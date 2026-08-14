@@ -250,7 +250,7 @@ class Duration:
         """
         if isinstance(other, Duration):
             if (self.years * 12 + self.months) == (
-                other.years * 12 + other.months
+                other.years + other.months
             ) and self.tdelta == other.tdelta:
                 return True
             return False
