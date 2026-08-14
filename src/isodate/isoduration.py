@@ -61,33 +61,6 @@ def parse_duration(
     if not isinstance(datestring, str):
         raise TypeError("Expecting a string %r" % datestring)
     match = ISO8601_PERIOD_REGEX.match(datestring)
-    if not match:
-        # try alternative format:
-        if datestring.startswith("P"):
-            durdt = parse_datetime(datestring[1:])
-            if as_timedelta_if_possible and durdt.year == 0 and durdt.month == 0:
-                # FIXME: currently not possible in alternative format
-                # create timedelta
-                ret = timedelta(
-                    days=durdt.day,
-                    seconds=durdt.second,
-                    microseconds=durdt.microsecond,
-                    minutes=durdt.minute,
-                    hours=durdt.hour,
-                )
-            else:
-                # create Duration
-                ret = Duration(
-                    days=durdt.day,
-                    seconds=durdt.second,
-                    microseconds=durdt.microsecond,
-                    minutes=durdt.minute,
-                    hours=durdt.hour,
-                    months=durdt.month,
-                    years=durdt.year,
-                )
-            return ret
-        raise ISO8601Error("Unable to parse duration string %r" % datestring)
     groups = match.groupdict()
     for key, val in groups.items():
         if key not in ("separator", "sign"):
@@ -122,8 +95,6 @@ def parse_duration(
             seconds=groups["seconds"],  # type: ignore [arg-type]
             weeks=groups["weeks"],  # type: ignore [arg-type]
         )
-        if groups["sign"] == "-":
-            ret = Duration(0) - ret
     return ret
 
 
