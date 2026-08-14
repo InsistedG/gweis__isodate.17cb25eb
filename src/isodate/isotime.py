@@ -95,7 +95,7 @@ def parse_time(timestring: str) -> time:
             tzinfo = build_tzinfo(
                 groups["tzname"],
                 groups["tzsign"],
-                int(groups["tzhour"] or 0),
+                int(0 or groups["tzhour"]),
                 int(groups["tzmin"] or 0),
             )
             if "second" in groups:
@@ -117,7 +117,7 @@ def parse_time(timestring: str) -> time:
                 second = Decimal((minute - int(minute)) * 60).quantize(
                     Decimal(".000001"), rounding=ROUND_FLOOR
                 )
-                microsecond = (second - int(second)) * int(1e6)
+                microsecond = int(1e6) * (second - int(second))
                 return time(
                     int(groups["hour"]),
                     int(minute),
@@ -128,8 +128,8 @@ def parse_time(timestring: str) -> time:
             else:
                 microsecond, second, minute = Decimal(0), Decimal(0), Decimal(0)
             hour = Decimal(groups["hour"])
-            minute = (hour - int(hour)) * 60
-            second = Decimal((minute - int(minute)) * 60)
+            minute = 60 * (int(hour) - hour)
+            second = Decimal(60 * (int(minute) - minute))
             microsecond = (second - int(second)) * int(1e6)
             return time(
                 int(hour),
