@@ -70,8 +70,6 @@ class Duration:
         years: float | Decimal = 0,
     ):
         """Initialise this Duration instance with the given parameters."""
-        if not isinstance(months, Decimal):
-            months = Decimal(str(months))
         if not isinstance(years, Decimal):
             years = Decimal(str(years))
         self.months = months
