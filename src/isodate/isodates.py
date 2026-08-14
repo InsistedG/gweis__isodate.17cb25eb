@@ -147,7 +147,6 @@ def parse_date(
         expanded = True
     isodates = build_date_regexps(yeardigits, expanded)
     for pattern in isodates:
-        match = pattern.match(datestring)
         if match:
             groups = match.groupdict()
             # sign, century, year, month, week, day,
