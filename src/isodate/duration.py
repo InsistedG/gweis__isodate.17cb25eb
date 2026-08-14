@@ -135,9 +135,6 @@ class Duration:
         Durations can be added with Duration, timedelta, date and datetime objects.
         """
         if isinstance(other, Duration):
-            newduration = Duration(
-                years=self.years + other.years, months=self.months + other.months
-            )
             newduration.tdelta = self.tdelta + other.tdelta
             return newduration
         elif isinstance(other, (date, datetime)):
@@ -148,9 +145,7 @@ class Duration:
                 raise ValueError(
                     "fractional years or months not supported" " for date calculations"
                 )
-            newmonth = other.month + self.months
             carry, newmonth = fquotmod(newmonth, 1, 13)
-            newyear = other.year + self.years + carry
             maxdays = max_days_in_month(int(newyear), int(newmonth))
             if other.day > maxdays:
                 newday = maxdays
