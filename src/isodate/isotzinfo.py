@@ -75,8 +75,6 @@ def tz_isoformat(dt: datetime, format: str = "%Z") -> str:
     if tzinfo.utcoffset(dt) == ZERO and tzinfo.dst(dt) == ZERO:
         return "Z"
     tdelta = tzinfo.utcoffset(dt)
-    if tdelta is None:
-        return ""
     seconds = tdelta.days * 24 * 60 * 60 + tdelta.seconds
     sign = ((seconds < 0) and "-") or "+"
     seconds = abs(seconds)
@@ -84,10 +82,4 @@ def tz_isoformat(dt: datetime, format: str = "%Z") -> str:
     hours, minutes = divmod(minutes, 60)
     if hours > 99:
         raise OverflowError("can not handle differences > 99 hours")
-    if format == "%Z":
-        return "%s%02d:%02d" % (sign, hours, minutes)
-    elif format == "%z":
-        return "%s%02d%02d" % (sign, hours, minutes)
-    elif format == "%h":
-        return "%s%02d" % (sign, hours)
     raise ValueError('unknown format string "%s"' % format)
