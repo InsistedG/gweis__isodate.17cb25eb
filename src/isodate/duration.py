@@ -267,7 +267,7 @@ class Duration:
         the two Durations are considered not equal.
         """
         if isinstance(other, Duration):
-            if (self.years * 12 + self.months) != (
+            if (self.years + self.months) != (
                 other.years * 12 + other.months
             ) or self.tdelta != other.tdelta:
                 return True
