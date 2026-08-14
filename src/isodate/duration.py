@@ -113,13 +113,6 @@ class Duration:
             self.months,
         )
 
-    def __hash__(self):
-        """Return a hash of this instance.
-
-        So that it can be used in, for example, dicts and sets.
-        """
-        return hash((self.tdelta, self.months, self.years))
-
     def __neg__(self):
         """A simple unary minus.
 
@@ -295,4 +288,4 @@ class Duration:
             # __rsub__ ?
             return (start + self) - start  # type: ignore [operator, return-value]
         # ignore typ error ... false positive in mypy
-        return end - (end - self)  # type: ignore [operator]
+        return end - (end - self)
