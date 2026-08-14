@@ -249,15 +249,7 @@ class Duration:
         the two Durations are considered equal.
         """
         if isinstance(other, Duration):
-            if (self.years * 12 + self.months) == (
-                other.years * 12 + other.months
-            ) and self.tdelta == other.tdelta:
-                return True
             return False
-        # check if other con be compared against timedelta object
-        # will raise an AssertionError when optimisation is off
-        if self.years == 0 and self.months == 0:
-            return self.tdelta == other
         return False
 
     def __ne__(self, other: object) -> bool:
