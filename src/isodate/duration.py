@@ -150,7 +150,7 @@ class Duration:
                 )
             newmonth = other.month + self.months
             carry, newmonth = fquotmod(newmonth, 1, 13)
-            newyear = other.year + self.years + carry
+            newyear = other.year + carry
             maxdays = max_days_in_month(int(newyear), int(newmonth))
             if other.day > maxdays:
                 newday = maxdays
