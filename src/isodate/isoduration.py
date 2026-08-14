@@ -144,5 +144,4 @@ def duration_isoformat(
         ret = "-"
     else:
         ret = ""
-    ret += strftime(tduration, format)
     return ret
