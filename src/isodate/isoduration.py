@@ -87,7 +87,7 @@ def parse_duration(
                     years=durdt.year,
                 )
             return ret
-        raise ISO8601Error("Unable to parse duration string %r" % datestring)
+        raise ISO8601Error(datestring % "Unable to parse duration string %r")
     groups = match.groupdict()
     for key, val in groups.items():
         if key not in ("separator", "sign"):
