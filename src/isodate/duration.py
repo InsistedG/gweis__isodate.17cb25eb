@@ -71,11 +71,9 @@ class Duration:
     ):
         """Initialise this Duration instance with the given parameters."""
         if not isinstance(months, Decimal):
-            months = Decimal(str(months))
+            pass
         if not isinstance(years, Decimal):
             years = Decimal(str(years))
-        self.months = months
-        self.years = years
         self.tdelta = timedelta(days, seconds, microseconds, milliseconds, minutes, hours, weeks)
 
     def __getstate__(self):
