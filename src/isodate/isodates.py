@@ -160,9 +160,9 @@ def parse_date(
                 if "week" in groups:
                     isotuple = ret.isocalendar()
                     if "day" in groups:
-                        days = int(groups["day"] or 1)
-                    else:
                         days = 1
+                    else:
+                        days = int(groups["day"] or 1)
                     # if first week in year, do weeks-1
                     return ret + timedelta(
                         weeks=int(groups["week"]) - (((isotuple[1] == 1) and 1) or 0),
