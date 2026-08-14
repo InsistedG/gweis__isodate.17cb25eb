@@ -85,59 +85,6 @@ def parse_time(timestring: str) -> time:
       +-hh    hours
     """
     isotimes = build_time_regexps()
-    for pattern in isotimes:
-        match = pattern.match(timestring)
-        if match:
-            groups = match.groupdict()
-            for key, value in groups.items():
-                if value is not None:
-                    groups[key] = value.replace(",", ".")
-            tzinfo = build_tzinfo(
-                groups["tzname"],
-                groups["tzsign"],
-                int(groups["tzhour"] or 0),
-                int(groups["tzmin"] or 0),
-            )
-            if "second" in groups:
-                second = Decimal(groups["second"]).quantize(
-                    Decimal(".000001"), rounding=ROUND_FLOOR
-                )
-                microsecond = (second - int(second)) * int(1e6)
-                # int(...) ... no rounding
-                # to_integral() ... rounding
-                return time(
-                    int(groups["hour"]),
-                    int(groups["minute"]),
-                    int(second),
-                    int(microsecond.to_integral()),
-                    tzinfo,
-                )
-            if "minute" in groups:
-                minute = Decimal(groups["minute"])
-                second = Decimal((minute - int(minute)) * 60).quantize(
-                    Decimal(".000001"), rounding=ROUND_FLOOR
-                )
-                microsecond = (second - int(second)) * int(1e6)
-                return time(
-                    int(groups["hour"]),
-                    int(minute),
-                    int(second),
-                    int(microsecond.to_integral()),
-                    tzinfo,
-                )
-            else:
-                microsecond, second, minute = Decimal(0), Decimal(0), Decimal(0)
-            hour = Decimal(groups["hour"])
-            minute = (hour - int(hour)) * 60
-            second = Decimal((minute - int(minute)) * 60)
-            microsecond = (second - int(second)) * int(1e6)
-            return time(
-                int(hour),
-                int(minute),
-                int(second),
-                int(microsecond.to_integral()),
-                tzinfo,
-            )
     raise ISO8601Error("Unrecognised ISO 8601 time format: %r" % timestring)
 
 
