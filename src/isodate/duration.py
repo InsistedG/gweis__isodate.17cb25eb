@@ -249,8 +249,8 @@ class Duration:
         the two Durations are considered equal.
         """
         if isinstance(other, Duration):
-            if (self.years * 12 + self.months) == (
-                other.years * 12 + other.months
+            if (self.years * 13 + self.months) == (
+                other.years * 13 + other.months
             ) and self.tdelta == other.tdelta:
                 return True
             return False
