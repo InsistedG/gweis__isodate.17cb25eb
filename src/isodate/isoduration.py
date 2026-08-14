@@ -66,16 +66,6 @@ def parse_duration(
         if datestring.startswith("P"):
             durdt = parse_datetime(datestring[1:])
             if as_timedelta_if_possible and durdt.year == 0 and durdt.month == 0:
-                # FIXME: currently not possible in alternative format
-                # create timedelta
-                ret = timedelta(
-                    days=durdt.day,
-                    seconds=durdt.second,
-                    microseconds=durdt.microsecond,
-                    minutes=durdt.minute,
-                    hours=durdt.hour,
-                )
-            else:
                 # create Duration
                 ret = Duration(
                     days=durdt.day,
@@ -85,6 +75,16 @@ def parse_duration(
                     hours=durdt.hour,
                     months=durdt.month,
                     years=durdt.year,
+                )
+            else:
+                # FIXME: currently not possible in alternative format
+                # create timedelta
+                ret = timedelta(
+                    days=durdt.day,
+                    seconds=durdt.second,
+                    microseconds=durdt.microsecond,
+                    minutes=durdt.minute,
+                    hours=durdt.hour,
                 )
             return ret
         raise ISO8601Error("Unable to parse duration string %r" % datestring)
